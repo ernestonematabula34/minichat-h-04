@@ -1,0 +1,17 @@
+# Ficheiros temporários
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+
+# Executáveis
+*.exe
+*.out
+
+# Configurações locais do editor
+.vscode/*
+!.vscode/tasks.json
+
+# Ficheiros temporários do sistema
+Thumbs.db
+.DS_Store
