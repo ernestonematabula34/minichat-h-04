@@ -24,3 +24,10 @@ proximo semente = (a * semente + c) `mod` m
     a = 6364136223846793005
     c = 1442695040888963407
     m = 2 ^ (64 :: Int)
+-- | Produz uma sequência infinita de números pseudoaleatórios
+-- no intervalo [0, 1), a partir de uma semente.
+aleatorios :: Semente -> [Double]
+aleatorios semente = valor : aleatorios novaSemente
+  where
+    novaSemente = proximo semente
+    valor = fromIntegral novaSemente / fromIntegral (2 ^ (64 :: Int))
