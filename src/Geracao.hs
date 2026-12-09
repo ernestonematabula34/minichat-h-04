@@ -1,9 +1,4 @@
 
--- |
--- Módulo   : Geracao
--- Fase 3   : Geração pseudoaleatória de texto.
--- Autor    : Honório Zola
-
 module Geracao
   ( Semente
   , proximo
@@ -38,7 +33,7 @@ aleatorios semente = valor : aleatorios novaSemente
     novaSemente = proximo semente
     valor =
       fromIntegral (novaSemente `div` 2048)
-        / fromIntegral (2 ^ (53 :: Int))
+        / (2 ^ (53 :: Int) :: Double)
 
 -- | Selecciona uma palavra de acordo com a distribuição
 -- de probabilidades e a temperatura.
@@ -85,12 +80,11 @@ finito x = not (isNaN x || isInfinite x)
 -- de n-gramas, uma semente e uma temperatura.
 --
 -- Recebe:
---   * quantidade máxima de palavras a gerar;
---   * temperatura;
---   * semente inicial;
---   * modelo treinado;
---   * contexto inicial.
---
+--    quantidade máxima de palavras a gerar;
+--   temperatura;
+--   semente inicial;
+--    modelo treinado;
+--   contexto inicial.
 -- Devolve apenas as palavras geradas, sem incluir
 -- o contexto inicial.
 gerar :: Int -> Double -> Semente -> Modelo -> [Token] -> [Token]
